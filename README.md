@@ -1,159 +1,90 @@
-# 💻 Text Processor
+# ⚡ Text Processor
 
-![Go](https://img.shields.io/badge/Go-1.21%2B-00ADD8?style=for-the-badge&logo=go&logoColor=white)
-![License](https://img.shields.io/badge/License-MIT-00ADD8?style=for-the-badge)
-![CI](https://img.shields.io/badge/CI-GitHub%20Actions-2088FF?style=for-the-badge&logo=githubactions&logoColor=white)
-![CodeQL](https://img.shields.io/badge/CodeQL-Security-00ADD8?style=for-the-badge)
-![Lint](https://img.shields.io/badge/GolangCI--Lint-Passing-00ADD8?style=for-the-badge)
-![Dependabot](https://img.shields.io/badge/Dependabot-Enabled-025E9C?style=for-the-badge&logo=dependabot&logoColor=white)
+![Go](https://img.shields.io/badge/Go-1.21%2B-00ADD8?style=flat-square&logo=go&logoColor=white)
+![Version](https://img.shields.io/badge/Version-v4.0.0-00ADD8?style=flat-square)
+![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)
+![PRs](https://img.shields.io/badge/PRs-Welcome-brightgreen?style=flat-square)
 
-> Text-Processor - Open source tool by AetherCodeHQ
+> Transform tool by [AetherCodeHQ](https://github.com/AetherCodeHQ)
 
-`cli` `golang` `open-source` `processing` `text` `utilities`
+`transform` `data-processing` `cli` `golang`
 
-## What is it?
+---
 
-**Text Processor** is a cli tool designed for developers who need fast, reliable, and offline-capable tools. Built with Go for maximum performance and minimal resource usage.
+## What is Text-Processor?
 
-## Why should you care?
+**Text-Processor** is a data transformation tool that converts, formats, and processes files between different formats.
 
-- 🚀 **Fast** — Compiled Go binary, no runtime dependencies
-- 🔒 **Secure** — CodeQL security analysis + Dependabot
-- 🌐 **Offline-first** — Works without internet connection
-- 📦 **Lightweight** — Single binary, minimal footprint
-- 🛠️ **Developer-friendly** — Clean CLI with helpful documentation
+## Features
 
-## Quick Start
+- 🚀 **Zero dependencies** — only Go standard library
+- 📦 **Single binary** — compile and run anywhere
+- 🔄 **Offline capable** — no internet required
 
-### Prerequisites
-- Go 1.21 or higher
+## Installation
 
-### Install from source
 ```bash
+# Clone
 git clone https://github.com/AetherCodeHQ/Text-Processor.git
 cd Text-Processor
-go build -o Text-Processor .
+
+# Build
+go build -o text-processor .
+
+# Run
+./text-processor <file> [wc|upper|lower|stats]
 ```
 
-### Run
+### Or directly with `go run`:
 ```bash
-./Text-Processor --help
+go run main.go <file> [wc|upper|lower|stats]
 ```
 
 ## Usage
 
 ```bash
 # Basic usage
-./Text-Processor --path ./target
+./text-processor <file> [wc|upper|lower|stats]
 
-# With options
-./Text-Processor --path ./target --format json --output report.json
-
-# Verbose mode
-./Text-Processor --path ./target --verbose
+# With flags
+./text-processor <file> [wc|upper|lower|stats] value <file> [wc|upper|lower|stats]
 ```
 
-## Features
+### Example Output
 
-- ✅ High-performance Go implementation
-- ✅ Cross-platform support (Windows, Linux, macOS)
-- ✅ JSON export for CI/CD integration
-- ✅ Colored terminal output
-- ✅ Configurable via YAML/JSON
-- ✅ Comprehensive documentation
-
-## CLI Flags
-
-| Flag | Description | Default |
-|------|-------------|---------|
-| `--path` | Target directory | `.` |
-| `--format` | Output format (json, text, badge) | `text` |
-| `--output` | Output filename | `stdout` |
-| `--verbose` | Enable verbose output | `false` |
-| `--config` | Config file path | - |
-
-## Examples
-
-### Basic scan
-```bash
-./Text-Processor --path ./my-project
+```
+$ ./text-processor <file> [wc|upper|lower|stats]
+<file> [wc|upper|lower|stats]
+words=%d lines=%d chars=%d\n
+words=%d letters=%d digits=%d punct=%d\n
 ```
 
-### JSON report
-```bash
-./Text-Processor --path ./my-project --format json --output report.json
+## Project Structure
+
 ```
-
-### CI/CD integration
-```yaml
-# .github/workflows/scan.yml
-- name: Run Text Processor
-  run: ./Text-Processor --path . --format json --output report.json
-```
-
-## Development
-
-```bash
-# Clone the repo
-git clone https://github.com/AetherCodeHQ/Text-Processor.git
-cd Text-Processor
-
-# Build
-go build -o Text-Processor .
-
-# Run tests
-go test ./...
-
-# Lint
-golangci-lint run
+Text-Processor/
+  main.go          # Entry point (51 lines)
+  go.mod            # Go module definition
+  go.sum            # Dependency checksums
+  README.md         # This file
+  LICENSE           # MIT License
+  CHANGELOG.md      # Version history
 ```
 
 ## Contributing
 
-Contributions are welcome! Please see [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
+Contributions are welcome! Feel free to open issues or submit pull requests.
 
-## Security
-
-If you discover a security vulnerability, please report it responsibly. See [SECURITY.md](SECURITY.md) for details.
+1. Fork the repository
+2. Create your feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
 
 ## License
 
-This project is licensed under the MIT License — see the [LICENSE](LICENSE) file for details.
+MIT License - see [LICENSE](LICENSE) for details.
 
 ---
 
-<p align="center">
-  Built with ❤️ by <a href="https://github.com/AetherCodeHQ">AetherCode</a> • <a href="https://github.com/AetherCode-Core">AetherCode-Core</a>
-</p>
-
-
----
-
-## What's New in v1.1.0
-
-- Professional documentation with badges
-- CI/CD pipeline with GitHub Actions
-- Security analysis with CodeQL
-- Dependency management with Dependabot
-- Code quality with GolangCI-Lint
-- Issue and PR templates
-- Contributing guidelines
-
-## Categories
-
-| Category | Description |
-|----------|-------------|
-| File & System Utilities | This project is part of the AetherCode ecosystem |
-
-## Related Projects
-
-Part of [AetherCode Core](https://github.com/AetherCode-Core) ecosystem.
-
-![Version](https://img.shields.io/badge/Version-v4.0.0-00ADD8?style=for-the-badge)
-
-
-## What's new in v2.0.0
-
-- Clean CLI with subcommands
-- Robust error handling
-- Fast, standard-library-only implementation
+Built with ❤️ by [AetherCodeHQ](https://github.com/AetherCodeHQ)
